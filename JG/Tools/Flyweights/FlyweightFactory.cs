@@ -82,7 +82,9 @@ namespace JG.Flyweights
             return pool;
         }
 
-        void HandleSceneUnloaded(Scene _)
+        void HandleSceneUnloaded(Scene _) => ClearPools();
+
+        public void ClearPools()
         {
             foreach (var pool in pools.Values)
             {
